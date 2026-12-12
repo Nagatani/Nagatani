@@ -1,0 +1,150 @@
+<svg width="850" height="260" viewBox="0 0 850 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="260" rx="16" />
+    </clipPath>
+    <clipPath id="title-window">
+      <rect x="40" y="44" width="770" height="54" />
+    </clipPath>
+    <clipPath id="head-window">
+      <rect x="40" y="136" width="512" height="44" />
+    </clipPath>
+    <clipPath id="deck-window">
+      <rect x="40" y="180" width="512" height="24" />
+    </clipPath>
+    <clipPath id="weather-window">
+      <rect x="570" y="156" width="240" height="44" />
+    </clipPath>
+  </defs>
+
+  <style>
+    :root { --paper: #f6f3ec; --ink: #1b1a17; --sub: #6b665c; --rule: #1b1a17; --accent: #b4442f; --edge: #d9d3c5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15140f; --ink: #f1ece0; --sub: #a39d8f; --rule: #f1ece0; --accent: #e3735c; --edge: #34312a; }
+    }
+    .paper { fill: var(--paper); }
+    .edge { stroke: var(--edge); }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    .label { font-size: 10px; letter-spacing: 2.2px; fill: var(--sub); }
+    .label-ink { fill: var(--ink); }
+    .accent { fill: var(--accent); }
+    .fade { opacity: 0; animation: fade .7s ease-out forwards; }
+
+    /* 罫線: 横は左→右、縦（段の仕切り）は上→下に引かれる */
+    .rule { stroke: var(--rule); transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+      animation: grow 1s cubic-bezier(.65,0,.35,1) forwards; }
+    .vrule { stroke: var(--rule); stroke-width: .6; stroke-opacity: .5; transform-box: fill-box; transform-origin: center top;
+      transform: scaleY(0); animation: growy .9s cubic-bezier(.65,0,.35,1) forwards; }
+
+    /* 題字・見出し: クリップ窓の下からせり上がる */
+    .title { font-size: 48px; font-weight: 700; fill: var(--ink); letter-spacing: -.5px; }
+    .rise { animation: rise 1.1s cubic-bezier(.16,1,.3,1) forwards; }
+    .from-54 { transform: translateY(56px); }
+    .from-44 { transform: translateY(46px); }
+    .from-24 { transform: translateY(26px); }
+    .head { font-size: 34px; font-weight: 700; fill: var(--ink); letter-spacing: -.3px; }
+    .deck { font-size: 20px; font-style: italic; fill: var(--ink); }
+    .weather { font-size: 17px; font-style: italic; fill: var(--ink); }
+
+    /* 本文（組まれた活字の行をグレーの帯で表現） */
+    .bar { fill: var(--sub); fill-opacity: .32; transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+      animation: grow .45s ease-out forwards; }
+
+    /* 控えめなループ: LATE EDITION の朱の印がゆっくり呼吸 */
+    .pulse { fill: var(--accent); transform-box: fill-box; transform-origin: center; opacity: 0;
+      animation: fade .6s ease-out 1.2s forwards, breathe 3.4s ease-in-out 2s infinite; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes growy { to { transform: scaleY(1); } }
+    @keyframes rise { to { transform: translateY(0); } }
+    @keyframes breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .25; transform: scale(.7); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rule, .vrule, .rise, .bar { animation: none; transform: none; }
+      .fade, .pulse { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect class="paper" width="850" height="260" />
+
+    <!-- ears -->
+    <line class="rule" style="stroke-width:.8;animation-delay:.05s" x1="40" y1="24" x2="810" y2="24" />
+    <g class="fade" style="animation-delay:.25s">
+      <text class="mono label" x="40" y="40">VOL. I — Nº 01</text>
+      <text class="mono label" x="810" y="40" text-anchor="end">FREE · OPEN SOURCE</text>
+    </g>
+
+    <!-- nameplate -->
+    <g clip-path="url(#title-window)">
+      <g class="rise from-54" style="animation-delay:.35s">
+        <text class="serif title" x="425" y="88" text-anchor="middle">The Nagatani Times</text>
+      </g>
+    </g>
+
+    <!-- double rule -->
+    <line class="rule" style="stroke-width:2.6;animation-delay:.6s" x1="40" y1="101" x2="810" y2="101" />
+    <line class="rule" style="stroke-width:.7;animation-delay:.72s" x1="40" y1="105.5" x2="810" y2="105.5" />
+
+    <!-- dateline band -->
+    <g class="fade" style="animation-delay:1s">
+      <text class="mono label label-ink" x="40" y="120">GITHUB EDITION</text>
+      <text class="mono label" x="425" y="120" text-anchor="middle">“ALL THE PROJECTS FIT TO BUILD”</text>
+      <text class="mono label label-ink" x="810" y="120" text-anchor="end">LATE EDITION</text>
+    </g>
+    <rect class="pulse" x="694" y="113" width="6" height="6" />
+    <line class="rule" style="stroke-width:.7;animation-delay:1s" x1="40" y1="128" x2="810" y2="128" />
+
+    <!-- column rules -->
+    <line class="vrule" style="animation-delay:1.25s" x1="561" y1="138" x2="561" y2="246" />
+    <line class="vrule" style="animation-delay:2.25s" x1="298" y1="222" x2="298" y2="246" />
+
+    <!-- column 1-2: lead story -->
+    <g clip-path="url(#head-window)">
+      <g class="rise from-44" style="animation-delay:1.45s">
+        <text class="serif head" x="40" y="170">IT Jack-of-all-trades,</text>
+      </g>
+    </g>
+    <g clip-path="url(#deck-window)">
+      <g class="rise from-24" style="animation-delay:1.75s">
+        <text class="serif deck" x="40" y="197">eager to take on lots of fun projects!</text>
+      </g>
+    </g>
+    <g class="fade" style="animation-delay:2.05s">
+      <text class="mono label label-ink" x="40" y="216">BY <tspan class="accent">NAGATANI</tspan></text>
+    </g>
+    <line class="rule" style="stroke-width:.6;stroke-opacity:.5;animation-delay:2.05s" x1="150" y1="212.5" x2="548" y2="212.5" />
+
+    <!-- body copy, col 1 then col 2 -->
+    <rect class="bar" style="animation-delay:2.3s"  x="40"  y="225" width="246" height="3" />
+    <rect class="bar" style="animation-delay:2.38s" x="40"  y="233" width="246" height="3" />
+    <rect class="bar" style="animation-delay:2.46s" x="40"  y="241" width="170" height="3" />
+    <rect class="bar" style="animation-delay:2.56s" x="310" y="225" width="240" height="3" />
+    <rect class="bar" style="animation-delay:2.64s" x="310" y="233" width="240" height="3" />
+    <rect class="bar" style="animation-delay:2.72s" x="310" y="241" width="210" height="3" />
+
+    <!-- column 3: weather box -->
+    <g class="fade" style="animation-delay:2.8s">
+      <text class="mono label label-ink" x="574" y="150">WEATHER</text>
+      <text class="mono label" x="810" y="150" text-anchor="end">P. A1</text>
+    </g>
+    <g clip-path="url(#weather-window)">
+      <g class="rise from-44" style="animation-delay:2.95s">
+        <text class="serif weather" x="574" y="174">Curious, with a chance</text>
+        <text class="serif weather" x="574" y="194">of side projects.</text>
+      </g>
+    </g>
+    <rect class="bar" style="animation-delay:3.25s" x="574" y="209" width="236" height="3" />
+    <rect class="bar" style="animation-delay:3.33s" x="574" y="217" width="236" height="3" />
+    <rect class="bar" style="animation-delay:3.41s" x="574" y="225" width="236" height="3" />
+    <rect class="bar" style="animation-delay:3.49s" x="574" y="233" width="236" height="3" />
+    <rect class="bar" style="animation-delay:3.57s" x="574" y="241" width="140" height="3" />
+
+    <line class="rule" style="stroke-width:1.2;animation-delay:.4s" x1="40" y1="252" x2="810" y2="252" />
+  </g>
+
+  <rect class="edge" x="0.5" y="0.5" width="849" height="259" rx="15.5" stroke-width="1" />
+</svg>

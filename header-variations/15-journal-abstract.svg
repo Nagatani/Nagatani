@@ -1,0 +1,119 @@
+<svg width="850" height="260" viewBox="0 0 850 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="260" rx="16" />
+    </clipPath>
+    <clipPath id="title-window">
+      <rect x="40" y="48" width="770" height="44" />
+    </clipPath>
+    <clipPath id="author-window">
+      <rect x="40" y="94" width="770" height="24" />
+    </clipPath>
+  </defs>
+
+  <style>
+    :root { --paper: #f6f3ec; --ink: #1b1a17; --sub: #6b665c; --rule: #1b1a17; --accent: #b4442f; --edge: #d9d3c5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15140f; --ink: #f1ece0; --sub: #a39d8f; --rule: #f1ece0; --accent: #e3735c; --edge: #34312a; }
+    }
+    .paper { fill: var(--paper); }
+    .edge { stroke: var(--edge); }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    .label { font-size: 10px; letter-spacing: 2.2px; fill: var(--sub); }
+    .fade { opacity: 0; animation: fade .8s ease-out forwards; }
+    .rule { stroke: var(--rule); transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+      animation: grow 1s cubic-bezier(.65,0,.35,1) forwards; }
+
+    .title { font-size: 30px; fill: var(--ink); letter-spacing: .2px; }
+    .author { font-size: 19px; fill: var(--ink); font-variant: small-caps; letter-spacing: 1.2px; }
+    .sup { fill: var(--accent); font-size: 11px; font-variant: normal; }
+    .affil { font-size: 12.5px; font-style: italic; fill: var(--sub); }
+    .abs-head { font-size: 12px; font-weight: 700; letter-spacing: 3px; fill: var(--ink); }
+    .abs { font-size: 19px; font-style: italic; fill: var(--ink); }
+    .kw { font-size: 12.5px; fill: var(--sub); }
+    .kw-b { font-weight: 700; fill: var(--ink); }
+    .foot { font-size: 12px; fill: var(--sub); }
+    .fn { fill: var(--accent); }
+
+    .rise { animation: rise 1.1s cubic-bezier(.16,1,.3,1) forwards; }
+    .from-44 { transform: translateY(44px); }
+    .from-24 { transform: translateY(26px); }
+
+    /* 本文が左から「組まれていく」: 紙色の覆いが右へ退き、朱の細いカーソルが先頭を走る */
+    .cover { fill: var(--paper); transform-box: fill-box; transform-origin: right center;
+      animation: shrink 1.3s linear 1.85s forwards; }
+    .caret { stroke: var(--accent); stroke-width: 1.6; opacity: 0;
+      animation: caret 1.3s linear 1.85s forwards; }
+
+    /* 脚注番号まわり: 控えめなループ（脚注記号がゆっくり明滅） */
+    .marker { fill: var(--accent); fill-opacity: 0;
+      animation: mfade .5s ease-out 3.4s forwards, breathe 3.4s ease-in-out 4s infinite; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes rise { to { transform: translateY(0); } }
+    @keyframes shrink { to { transform: scaleX(0); } }
+    @keyframes caret {
+      0%   { opacity: 1; transform: translateX(0); }
+      94%  { opacity: 1; }
+      100% { opacity: 0; transform: translateX(524px); }
+    }
+    @keyframes mfade { to { fill-opacity: 1; } }
+    @keyframes breathe { 0%, 100% { fill-opacity: 1; } 50% { fill-opacity: .3; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rule, .rise { animation: none; transform: none; }
+      .fade { animation: none; opacity: 1; }
+      .marker { animation: none; fill-opacity: 1; }
+      .cover { animation: none; transform: scaleX(0); }
+      .caret { animation: none; opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect class="paper" width="850" height="260" />
+
+    <!-- running head -->
+    <g class="fade" style="animation-delay:.15s">
+      <text class="mono label" x="40" y="32">PREPRINT · PROFILE/2026.001</text>
+      <text class="mono label" x="810" y="32" text-anchor="end">JOURNAL OF FUN PROJECTS · VOL. 1</text>
+    </g>
+    <line class="rule" style="stroke-width:.8;animation-delay:.1s" x1="40" y1="41" x2="810" y2="41" />
+
+    <!-- title -->
+    <g clip-path="url(#title-window)">
+      <g class="rise from-44" style="animation-delay:.45s">
+        <text class="serif title" x="425" y="80" text-anchor="middle">On Being a Jack-of-all-Trades in IT</text>
+      </g>
+    </g>
+
+    <!-- author -->
+    <g clip-path="url(#author-window)">
+      <g class="rise from-24" style="animation-delay:.85s">
+        <text class="serif author" x="425" y="111" text-anchor="middle">Nagatani<tspan class="sup" dx="2" dy="-8">1</tspan></text>
+      </g>
+    </g>
+    <text class="serif affil fade" style="animation-delay:1.15s" x="425" y="130" text-anchor="middle"><tspan class="fn">1</tspan> github.com/Nagatani</text>
+
+    <!-- abstract -->
+    <text class="mono abs-head fade" style="animation-delay:1.45s" x="425" y="157" text-anchor="middle">ABSTRACT</text>
+    <line class="rule" style="stroke-width:.6;stroke-opacity:.5;animation-delay:1.45s" x1="105" y1="153" x2="355" y2="153" />
+    <line class="rule" style="stroke-width:.6;stroke-opacity:.5;animation-delay:1.45s" x1="495" y1="153" x2="745" y2="153" />
+
+    <text class="serif abs" x="425" y="186" text-anchor="middle">IT Jack-of-all-trades, eager to take on lots of fun projects!<tspan class="marker" font-size="12" font-style="normal" dx="2" dy="-8">2</tspan></text>
+    <text class="serif kw" x="425" y="207" text-anchor="middle"><tspan class="kw-b">Keywords —</tspan> generalist · tinkering · side projects · curiosity</text>
+    <rect class="cover" x="165" y="166" width="530" height="48" />
+    <line class="caret" x1="168" y1="168" x2="168" y2="212" />
+
+    <!-- footnote -->
+    <line class="rule" style="stroke-width:.8;animation-delay:3.2s" x1="40" y1="228" x2="170" y2="228" />
+    <g class="fade" style="animation-delay:3.4s">
+      <text class="serif foot" x="40" y="245"><tspan class="fn" font-size="9" dy="-4">2</tspan><tspan dy="4"> Scope subject to change; curiosity is constant.</tspan></text>
+      <text class="mono label" x="810" y="245" text-anchor="end">— 1 —</text>
+    </g>
+  </g>
+
+  <rect class="edge" x="0.5" y="0.5" width="849" height="259" rx="15.5" stroke-width="1" />
+</svg>

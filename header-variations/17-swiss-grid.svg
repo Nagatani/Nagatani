@@ -1,0 +1,112 @@
+<svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="220" rx="16" />
+    </clipPath>
+    <!-- 「01」を基準線から下→上にワイプするための窓 -->
+    <clipPath id="num-window">
+      <rect x="20" y="64" width="270" height="128" />
+    </clipPath>
+  </defs>
+
+  <style>
+    :root { --paper: #f6f3ec; --ink: #1b1a17; --sub: #6b665c; --grid: #b4442f; --accent: #c8402a; --edge: #d9d3c5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15140f; --ink: #f1ece0; --sub: #a39d8f; --grid: #e3735c; --accent: #e8634a; --edge: #34312a; }
+    }
+    .paper { fill: var(--paper); }
+    .edge { stroke: var(--edge); }
+    .sans { font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", "Liberation Sans", sans-serif; }
+
+    /* グリッド線: 先に引かれ、要素が揃った後は薄く残る */
+    .g { stroke: var(--grid); stroke-width: .6; }
+    .gv { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: growY .7s cubic-bezier(.65,0,.35,1) forwards; }
+    .gh { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: growX .8s cubic-bezier(.65,0,.35,1) forwards; }
+    .grid { opacity: .55; animation: dim 1.2s ease-in-out 2.8s forwards; }
+
+    /* スナップ: 短く速い移動でグリッド線にぴたりと止まる */
+    .snap { opacity: 0; transform: translateX(-18px); animation: snap .42s cubic-bezier(.85,0,.15,1) forwards; }
+    .snap-y { opacity: 0; transform: translateY(12px); animation: snapY .42s cubic-bezier(.85,0,.15,1) forwards; }
+
+    .rule { stroke: var(--ink); stroke-width: 2; transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+      animation: growX .6s cubic-bezier(.85,0,.15,1) 1.15s forwards; }
+
+    .lbl { font-size: 11px; fill: var(--ink); }
+    .b { font-weight: 700; }
+    .lbl-sub { fill: var(--sub); }
+    .num { font-size: 165px; font-weight: 700; letter-spacing: -6px; fill: var(--accent); }
+    .num-rise { transform: translateY(130px); animation: up .8s cubic-bezier(.85,0,.15,1) .95s forwards; }
+    .name { font-size: 68px; font-weight: 700; letter-spacing: -2.5px; fill: var(--ink); }
+    .msg { font-size: 16px; fill: var(--ink); }
+    .side { font-size: 11px; fill: var(--sub); }
+
+    /* 控えめなループ: 朱の正方形がセルの四隅を一定間隔で移る */
+    .sq { fill: var(--accent); opacity: 0; animation: fadeIn .3s ease-out 2.3s forwards, hop 8s step-end 3s infinite; }
+
+    @keyframes growX { to { transform: scaleX(1); } }
+    @keyframes growY { to { transform: scaleY(1); } }
+    @keyframes dim { to { opacity: .16; } }
+    @keyframes snap { to { opacity: 1; transform: translateX(0); } }
+    @keyframes snapY { to { opacity: 1; transform: translateY(0); } }
+    @keyframes up { to { transform: translateY(0); } }
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes hop {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(65.8px, 0); }
+      50% { transform: translate(65.8px, 34px); }
+      75% { transform: translate(0, 34px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gv, .gh, .rule, .num-rise { animation: none; transform: none; }
+      .grid { animation: none; opacity: .16; }
+      .snap, .snap-y { animation: none; opacity: 1; transform: none; }
+      .sq { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect class="paper" width="850" height="220" />
+
+    <!-- 6 カラム × 基準線のグリッド -->
+    <g class="grid">
+      <line class="g gv" x1="30" y1="18" x2="30" y2="204" style="animation-delay:0s" />
+      <line class="g gv" x1="161.7" y1="18" x2="161.7" y2="204" style="animation-delay:.06s" />
+      <line class="g gv" x1="293.3" y1="18" x2="293.3" y2="204" style="animation-delay:.12s" />
+      <line class="g gv" x1="425" y1="18" x2="425" y2="204" style="animation-delay:.18s" />
+      <line class="g gv" x1="556.7" y1="18" x2="556.7" y2="204" style="animation-delay:.24s" />
+      <line class="g gv" x1="688.3" y1="18" x2="688.3" y2="204" style="animation-delay:.30s" />
+      <line class="g gv" x1="820" y1="18" x2="820" y2="204" style="animation-delay:.36s" />
+      <line class="g gh" x1="18" y1="30" x2="832" y2="30" style="animation-delay:.3s" />
+      <line class="g gh" x1="18" y1="128" x2="832" y2="128" style="animation-delay:.42s" />
+      <line class="g gh" x1="18" y1="170" x2="832" y2="170" style="animation-delay:.5s" />
+      <line class="g gh" x1="18" y1="192" x2="832" y2="192" style="animation-delay:.58s" />
+    </g>
+
+    <!-- 見出し行 -->
+    <g class="snap" style="animation-delay:1.3s"><text class="sans lbl b" x="30" y="47">Profile</text></g>
+    <g class="snap" style="animation-delay:1.38s"><text class="sans lbl lbl-sub" x="293.3" y="47">Hi, I’m</text></g>
+    <g class="snap" style="animation-delay:1.46s"><text class="sans lbl" x="556.7" y="47">Engineering</text></g>
+    <g class="snap" style="animation-delay:1.54s"><text class="sans lbl" x="688.3" y="47">Issue 01 — 2026</text></g>
+    <line class="rule" x1="30" y1="58" x2="820" y2="58" />
+
+    <!-- 大きな番号 -->
+    <g clip-path="url(#num-window)">
+      <g class="num-rise">
+        <text class="sans num" x="22" y="192">01</text>
+      </g>
+    </g>
+
+    <!-- 名前とメッセージ（第3カラムの線に左揃え） -->
+    <g class="snap" style="animation-delay:1.6s"><text class="sans name" x="290" y="128">Nagatani</text></g>
+    <g class="snap" style="animation-delay:1.85s"><text class="sans msg" x="293.3" y="170">IT Jack-of-all-trades,</text></g>
+    <g class="snap" style="animation-delay:1.95s"><text class="sans msg" x="293.3" y="192">eager to take on lots of fun projects!</text></g>
+
+    <!-- 右カラム -->
+    <rect class="sq" x="688.3" y="76" width="12" height="12" />
+    <g class="snap-y" style="animation-delay:2.1s"><text class="sans side" x="688.3" y="170">github.com/</text></g>
+    <g class="snap-y" style="animation-delay:2.18s"><text class="sans side b" x="688.3" y="192" style="fill:var(--ink)">Nagatani</text></g>
+  </g>
+
+  <rect class="edge" x="0.5" y="0.5" width="849" height="219" rx="15.5" stroke-width="1" />
+</svg>

@@ -1,0 +1,145 @@
+<svg width="850" height="240" viewBox="0 0 850 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="240" rx="16" />
+    </clipPath>
+    <clipPath id="name-window">
+      <rect x="40" y="56" width="440" height="111" />
+    </clipPath>
+    <clipPath id="msg-window">
+      <rect x="30" y="182" width="470" height="30" />
+    </clipPath>
+  </defs>
+
+  <style>
+    :root { --paper: #f6f3ec; --ink: #1b1a17; --sub: #6b665c; --rule: #1b1a17; --pen: #c0392b; --edge: #d9d3c5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15140f; --ink: #f1ece0; --sub: #a39d8f; --rule: #f1ece0; --pen: #ec6a55; --edge: #34312a; }
+    }
+    .paper { fill: var(--paper); }
+    .edge { stroke: var(--edge); }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    .label { font-size: 10.5px; letter-spacing: 2.4px; fill: var(--ink); }
+    .label-sub { fill: var(--sub); }
+    .label-wrap { opacity: 0; animation: fade .8s ease-out .2s forwards; }
+
+    .rule { stroke: var(--rule); transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+    .rule-top { stroke-width: 1.2; animation: grow 1s cubic-bezier(.65,0,.35,1) .1s forwards; }
+    .rule-mid { stroke-width: .6; stroke-opacity: .55; animation: grow 1s cubic-bezier(.65,0,.35,1) 1.3s forwards; }
+    .rule-bot { stroke-width: 1.2; animation: grow 1s cubic-bezier(.65,0,.35,1) .35s forwards; }
+
+    .name { font-size: 88px; fill: var(--ink); letter-spacing: -1.5px; }
+    .rise { transform: translateY(112px); animation: rise 1.1s cubic-bezier(.16,1,.3,1) forwards; }
+    .rise-1 { animation-delay: .6s; }
+    .rise-2 { animation-delay: .78s; }
+    .hi { font-size: 26px; font-style: italic; fill: var(--sub); }
+
+    .msg { font-size: 18px; font-style: italic; fill: var(--ink); }
+    .msg-rise { transform: translateY(30px); animation: rise .9s cubic-bezier(.16,1,.3,1) 1.5s forwards; }
+    .folio { font-size: 10.5px; letter-spacing: 2px; fill: var(--sub); opacity: 0; animation: fade .8s ease-out 1.8s forwards; }
+
+    /* 赤ペン: pathLength=1 の手描きストロークを順に引く */
+    .pen { stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; fill: none;
+      stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+    .pen-under { stroke-width: 1.7; animation: draw .55s cubic-bezier(.5,0,.3,1) 2.4s forwards; }
+    .pen-circle { stroke-width: 1.6; animation: draw .8s cubic-bezier(.45,0,.3,1) 3.0s forwards, redo 9s ease-in-out 7s infinite; }
+    .pen-dots { stroke-width: 2.2; stroke-dasharray: 0 7; stroke-dashoffset: 0; opacity: 0; animation: fade .3s ease-out 3.9s forwards; }
+    .pen-caret { stroke-width: 1.8; animation: draw .3s ease-out 4.5s forwards; }
+    .pen-lead { stroke-width: 1; animation: draw .5s ease-in-out 4.8s forwards; }
+    .pen-ring { stroke-width: 1.6; animation: draw .5s ease-out 5.3s forwards; }
+    .pen-fill { fill: var(--pen); opacity: 0; animation: fade .2s ease-out 5.75s forwards; }
+    .note { font-size: 14px; font-style: italic; fill: var(--pen); }
+    .write { clip-path: inset(0 100% 0 0); animation: write .45s steps(8, end) 4.0s forwards; }
+    .note-r { font-size: 12px; }
+    .write-r { animation-delay: 5.9s; }
+
+    /* 指示どおりピリオドが組まれる */
+    .set-dot { fill: var(--ink); opacity: 0; animation: fade .5s ease-out 6.2s forwards; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes rise { to { transform: translateY(0); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes write { to { clip-path: inset(0 0 0 0); } }
+    /* ループ: 「fun projects」の丸囲みをときどき引き直す */
+    @keyframes redo {
+      0%, 70% { stroke-dashoffset: 0; opacity: 1; }
+      78% { stroke-dashoffset: 0; opacity: 0; }
+      80% { stroke-dashoffset: 1; opacity: 0; }
+      81% { stroke-dashoffset: 1; opacity: 1; }
+      92%, 100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rule, .rise, .msg-rise { animation: none; transform: none; }
+      .pen { animation: none; stroke-dashoffset: 0; }
+      .pen-dots, .label-wrap, .folio, .pen-fill, .set-dot { animation: none; opacity: 1; }
+      .write { animation: none; clip-path: none; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect class="paper" width="850" height="240" />
+
+    <!-- masthead -->
+    <line class="rule rule-top" x1="40" y1="30" x2="810" y2="30" />
+    <g class="label-wrap">
+      <text class="mono label" x="40" y="48">PROFILE — 2026</text>
+      <text class="mono label label-sub" x="810" y="48" text-anchor="end">GALLEY PROOF · ISSUE Nº 01</text>
+    </g>
+
+    <!-- name -->
+    <g clip-path="url(#name-window)">
+      <g class="rise rise-1">
+        <text class="serif hi" x="42" y="140">Hi, I'm</text>
+      </g>
+      <g class="rise rise-2">
+        <text class="serif name" x="136" y="140" textLength="348" lengthAdjust="spacing">Nagatani</text>
+      </g>
+    </g>
+    <!-- 組まれるピリオド（校正指示の結果） -->
+    <circle class="set-dot" cx="495" cy="135" r="5.2" />
+
+    <line class="rule rule-mid" x1="40" y1="168" x2="810" y2="168" />
+
+    <!-- message: 語ごとに位置と幅を固定（校正記号の位置合わせのため） -->
+    <g clip-path="url(#msg-window)">
+      <g class="msg-rise serif msg">
+        <text x="40" y="204" textLength="17" lengthAdjust="spacing">IT</text>
+        <text x="61.5" y="204" textLength="132" lengthAdjust="spacing">Jack-of-all-trades</text>
+        <text x="193.5" y="204">,</text>
+        <text x="203" y="204" textLength="41" lengthAdjust="spacing">eager</text>
+        <text x="248.5" y="204" textLength="123" lengthAdjust="spacing">to take on lots of</text>
+        <text x="381" y="204" textLength="88" lengthAdjust="spacing">fun projects</text>
+        <text x="469.5" y="204">!</text>
+      </g>
+    </g>
+    <text class="mono folio" x="810" y="204" text-anchor="end">P. 01</text>
+
+    <line class="rule rule-bot" x1="40" y1="226" x2="810" y2="226" />
+
+    <!-- ===== 赤入れ ===== -->
+    <!-- 下線: Jack-of-all-trades -->
+    <path class="pen pen-under" pathLength="1" d="M60 210.5 C 95 209.2, 140 211.6, 196 209.4" />
+    <!-- 丸囲み: fun projects（手描きの閉じきらない楕円） -->
+    <path class="pen pen-circle" pathLength="1"
+      d="M390 186 C 420 180.5, 475 181.5, 482 191 C 488 200, 472 212, 428 213 C 390 214, 373 207, 375.5 197.5 C 378 189.5, 398 184, 424 183.5" />
+    <!-- stet: eager の下に点線、上に注記 -->
+    <path class="pen pen-dots" d="M204 211 H 245" />
+    <g class="write">
+      <text class="serif note" x="206" y="184">stet</text>
+    </g>
+    <!-- ピリオド挿入: キャレット → 引き出し線 → 欄外の丸囲みピリオド -->
+    <path class="pen pen-caret" pathLength="1" d="M489 156 L 495.5 143.5 L 502 156" />
+    <path class="pen pen-lead" pathLength="1" d="M504 152 C 535 150, 560 128, 578 112" />
+    <path class="pen pen-ring" pathLength="1" d="M593 96 C 604 99, 604 114, 592 117 C 580 119.5, 573 108, 579 100 C 583 95, 590 94.5, 596 97.5" />
+    <circle class="pen-fill" cx="589.5" cy="107" r="3" />
+    <g class="write write-r">
+      <text class="serif note note-r" x="612" y="111">insert period</text>
+    </g>
+  </g>
+
+  <rect class="edge" x="0.5" y="0.5" width="849" height="239" rx="15.5" stroke-width="1" />
+</svg>

@@ -1,0 +1,144 @@
+<svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="220" rx="16" />
+    </clipPath>
+    <!-- 縦組み見出しを上から降ろすための窓 -->
+    <clipPath id="tate-window">
+      <rect x="44" y="52" width="56" height="152" />
+    </clipPath>
+    <clipPath id="name-window">
+      <rect x="132" y="56" width="320" height="94" />
+    </clipPath>
+    <clipPath id="msg-window">
+      <rect x="132" y="160" width="560" height="32" />
+    </clipPath>
+  </defs>
+
+  <style>
+    :root { --paper: #f6f3ec; --ink: #1b1a17; --sub: #6b665c; --rule: #1b1a17; --accent: #b4442f; --edge: #d9d3c5; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #15140f; --ink: #f1ece0; --sub: #a39d8f; --rule: #f1ece0; --accent: #e3735c; --edge: #34312a; }
+    }
+    .paper { fill: var(--paper); }
+    .edge { stroke: var(--edge); }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    .mincho { font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", "Noto Serif CJK JP", "MS PMincho", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    .label { font-size: 10.5px; letter-spacing: 2.4px; fill: var(--ink); }
+    .label-sub { fill: var(--sub); }
+    .fade { opacity: 0; animation: fade .8s ease-out forwards; }
+
+    /* 罫線 */
+    .rule { stroke: var(--rule); }
+    .rh { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: growX 1s cubic-bezier(.65,0,.35,1) forwards; }
+    .rv { stroke-width: .8; transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: growY 1s cubic-bezier(.65,0,.35,1) .15s forwards; }
+    .thick { stroke-width: 1.2; }
+    .thin { stroke-width: .6; stroke-opacity: .55; }
+
+    /* 縦組み「なんでも屋」: 窓の上から降りてくる */
+    .tate { font-size: 26px; letter-spacing: 2px; fill: var(--ink); writing-mode: vertical-rl; text-orientation: upright; }
+    .drop { transform: translateY(-160px); animation: settle 1.2s cubic-bezier(.16,1,.3,1) .5s forwards; }
+    .kicker-bg { fill: var(--accent); }
+    .kicker { font-size: 11px; letter-spacing: 1px; fill: var(--paper); }
+
+    /* 名前とメッセージ: 08 と同じクリップ窓からのせり上がり */
+    .hi { font-size: 19px; font-style: italic; fill: var(--sub); }
+    .name { font-size: 62px; fill: var(--ink); letter-spacing: -1px; }
+    .rise { transform: translateY(96px); animation: settle 1.1s cubic-bezier(.16,1,.3,1) forwards; }
+    .msg { font-size: 18px; font-style: italic; fill: var(--ink); }
+    .msg-rise { transform: translateY(32px); animation: settle .9s cubic-bezier(.16,1,.3,1) 1.9s forwards; }
+
+    /* 目次の項目 */
+    .no { font-size: 11px; letter-spacing: 1.5px; fill: var(--sub); }
+    .ttl { font-size: 16.5px; fill: var(--ink); stroke: var(--paper); stroke-width: 10px; stroke-linejoin: round; paint-order: stroke; }
+    .pg { font-size: 11px; letter-spacing: 1px; fill: var(--ink); }
+    .leader { stroke: var(--sub); stroke-width: 1.3; stroke-linecap: round; stroke-dasharray: 0 4.5; }
+    .item { opacity: 0; transform: translateX(-10px); animation: slide .7s cubic-bezier(.16,1,.3,1) forwards; }
+
+    /* 控えめなループ: 朱のしおり印が項目を順にたどる */
+    .mark { fill: var(--accent); opacity: 0; animation: fade .5s ease-out 2.4s forwards, walk 9s step-end 3s infinite; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes growX { to { transform: scaleX(1); } }
+    @keyframes growY { to { transform: scaleY(1); } }
+    @keyframes settle { to { transform: translateY(0); } }
+    @keyframes slide { to { opacity: 1; transform: translateX(0); } }
+    @keyframes walk {
+      0% { transform: translateY(0); }
+      33.333% { transform: translateY(30px); }
+      66.666% { transform: translateY(60px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rh, .rv, .drop, .rise, .msg-rise { animation: none; transform: none; }
+      .fade, .mark { animation: none; opacity: 1; }
+      .item { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect class="paper" width="850" height="220" />
+
+    <!-- 左: 特集 + 縦組み見出し -->
+    <g class="fade" style="animation-delay:.3s">
+      <rect class="kicker-bg" x="56" y="24" width="32" height="20" />
+      <text class="mincho kicker" x="72" y="38.5" text-anchor="middle">特集</text>
+    </g>
+    <g clip-path="url(#tate-window)">
+      <g class="drop">
+        <text class="mincho tate" x="72" y="58" writing-mode="tb">なんでも屋</text>
+      </g>
+    </g>
+    <line class="rule rv" x1="112" y1="24" x2="112" y2="204" />
+
+    <!-- 上罫線とラベル -->
+    <line class="rule rh thick" x1="136" y1="24" x2="810" y2="24" style="animation-delay:.1s" />
+    <g class="fade" style="animation-delay:.25s">
+      <text class="mono label" x="136" y="44">CONTENTS</text>
+      <text class="mono label label-sub" x="810" y="44" text-anchor="end">VOL. 01 · 2026</text>
+    </g>
+
+    <!-- 名前 -->
+    <g clip-path="url(#name-window)">
+      <g class="rise" style="animation-delay:.6s"><text class="serif hi" x="137" y="76">Hi, I’m</text></g>
+      <g class="rise" style="animation-delay:.78s"><text class="serif name" x="134" y="134">Nagatani</text></g>
+    </g>
+
+    <!-- 目次 -->
+    <g class="item" style="animation-delay:1.1s">
+      <line class="leader" x1="508" y1="78" x2="782" y2="78" />
+      <text class="mono no" x="482" y="78">01</text>
+      <text class="serif ttl" x="508" y="78">On Being a Generalist</text>
+      <text class="mono pg" x="810" y="78" text-anchor="end">04</text>
+    </g>
+    <g class="item" style="animation-delay:1.3s">
+      <line class="leader" x1="508" y1="108" x2="782" y2="108" />
+      <text class="mono no" x="482" y="108">02</text>
+      <text class="serif ttl" x="508" y="108">A Workbench of Many Tools</text>
+      <text class="mono pg" x="810" y="108" text-anchor="end">12</text>
+    </g>
+    <g class="item" style="animation-delay:1.5s">
+      <line class="leader" x1="508" y1="138" x2="782" y2="138" />
+      <text class="mono no" x="482" y="138">03</text>
+      <text class="serif ttl" x="508" y="138">Fun Projects, Wanted</text>
+      <text class="mono pg" x="810" y="138" text-anchor="end">24</text>
+    </g>
+    <path class="mark" d="M466 69.5 L474 74 L466 78.5 Z" />
+
+    <!-- リード（メッセージ） -->
+    <line class="rule rh thin" x1="136" y1="156" x2="810" y2="156" style="animation-delay:1.4s" />
+    <g clip-path="url(#msg-window)">
+      <g class="msg-rise">
+        <text class="serif msg" x="136" y="184">IT Jack-of-all-trades, eager to take on lots of fun projects!</text>
+      </g>
+    </g>
+    <g class="fade" style="animation-delay:2.2s">
+      <text class="mono label label-sub" x="810" y="184" text-anchor="end">P. 01</text>
+    </g>
+    <line class="rule rh thick" x1="136" y1="204" x2="810" y2="204" style="animation-delay:.35s" />
+  </g>
+
+  <rect class="edge" x="0.5" y="0.5" width="849" height="219" rx="15.5" stroke-width="1" />
+</svg>
