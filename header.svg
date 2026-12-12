@@ -178,8 +178,8 @@
     <circle class="aurora-2" cx="720" cy="180" r="140" fill="#a855f7" filter="url(#glow)" />
 
     
-    <text x="56" y="102" class="name-base">Nagatani</text>
-    <text x="56" y="102" class="name-color">Nagatani</text>
+    <text x="56" y="102" class="name-base">Hi, I'm Nagatani</text>
+    <text x="56" y="102" class="name-color">Hi, I'm Nagatani</text>
 
     
     <line x1="56" y1="122" x2="576" y2="122" stroke="#30363d" stroke-width="1.5" stroke-linecap="round" />
