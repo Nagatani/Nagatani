@@ -1,0 +1,107 @@
+<svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="220" rx="16" />
+    </clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="850" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0f17" />
+      <stop offset="100%" stop-color="#121826" />
+    </linearGradient>
+    <linearGradient id="ink" x1="52" y1="0" x2="580" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="55%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#f472b6" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    /* タイプ見本のガイド線（最初に引かれる） */
+    .guide {
+      stroke: #8b949e; stroke-opacity: .22; stroke-width: 1;
+      stroke-dasharray: 3 5;
+    }
+    .guide-wrap { opacity: 0; animation: fade .8s ease-out .1s forwards; }
+    .guide-label { font-size: 10px; fill: #8b949e; fill-opacity: .55; letter-spacing: 1px; }
+
+    .hi {
+      font-size: 15px; fill: #8b949e; letter-spacing: 1px;
+      fill-opacity: 0; animation: fillIn .6s ease-out .3s forwards;
+    }
+
+    /* 名前: stroke-dasharray で輪郭を描く → fill を塗る */
+    .name {
+      font-size: 108px; font-weight: 800;
+      stroke: url(#ink); stroke-width: 1.6; stroke-linejoin: round;
+      fill: url(#ink); fill-opacity: 0;
+      paint-order: stroke;
+      stroke-dasharray: 700; stroke-dashoffset: 700;
+      animation:
+        draw 2.2s cubic-bezier(.45,.05,.35,1) .5s forwards,
+        fillIn .9s ease-out 2.5s forwards;
+    }
+    /* ループ: 輪郭上を走る小さな光 */
+    .spark {
+      font-size: 108px; font-weight: 800;
+      fill: none; stroke: #ffffff; stroke-width: 1.4; stroke-linecap: round;
+      stroke-dasharray: 18 682; stroke-dashoffset: 0;
+      opacity: 0;
+      animation: fade .8s ease-out 3.4s forwards, march 7s linear 3.4s infinite;
+    }
+
+    /* メッセージ: 単語ごとにフェードイン（tspan の fill-opacity を操作） */
+    .msg { font-size: 15px; fill: #c9d1d9; }
+    .msg tspan { fill-opacity: 0; animation: fillIn .5s ease-out forwards; }
+    .msg tspan:nth-child(1) { animation-delay: 2.9s; }
+    .msg tspan:nth-child(2) { animation-delay: 3.05s; }
+    .msg tspan:nth-child(3) { animation-delay: 3.2s; }
+    .msg tspan:nth-child(4) { animation-delay: 3.35s; }
+    .msg tspan:nth-child(5) { animation-delay: 3.5s; }
+    .msg tspan:nth-child(6) { animation-delay: 3.65s; }
+    .msg tspan:nth-child(7) { animation-delay: 3.8s; }
+    .msg tspan:nth-child(8) { animation-delay: 3.95s; }
+    .msg tspan:nth-child(9) { animation-delay: 4.1s; }
+    .msg .em { fill: #38bdf8; }
+
+    .spec { font-size: 10.5px; fill: #8b949e; letter-spacing: .5px; fill-opacity: 0; animation: fillIn .8s ease-out 2.6s forwards; }
+
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fillIn { to { fill-opacity: 1; } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes march { to { stroke-dashoffset: -700; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .name { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }
+      .hi, .spec, .msg tspan { animation: none; fill-opacity: 1; }
+      .guide-wrap { animation: none; opacity: 1; }
+      .spark { animation: none; opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect width="850" height="220" fill="url(#bg)" />
+
+    <!-- type specimen guides -->
+    <g class="guide-wrap">
+      <line class="guide" x1="0" y1="68" x2="850" y2="68" />
+      <line class="guide" x1="0" y1="147" x2="850" y2="147" />
+      <line class="guide" x1="40" y1="0" x2="40" y2="220" />
+      <text class="mono guide-label" x="820" y="63" text-anchor="end">CAP HEIGHT</text>
+      <text class="mono guide-label" x="820" y="142" text-anchor="end">BASELINE</text>
+    </g>
+
+    <text class="mono hi" x="56" y="48">// Hi, I'm</text>
+
+    <text class="sans name" x="52" y="147" textLength="520" lengthAdjust="spacingAndGlyphs">Nagatani</text>
+    <text class="sans spark" x="52" y="147" textLength="520" lengthAdjust="spacingAndGlyphs" aria-hidden="true">Nagatani</text>
+
+    <text class="mono spec" x="820" y="100" text-anchor="end">outline → fill</text>
+    <text class="mono spec" x="820" y="116" text-anchor="end">weight 800</text>
+
+    <text class="mono msg" x="56" y="196"><tspan class="em">IT </tspan><tspan class="em">Jack-of-all-trades, </tspan><tspan>eager </tspan><tspan>to </tspan><tspan>take </tspan><tspan>on </tspan><tspan>lots </tspan><tspan>of fun </tspan><tspan>projects!</tspan></text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="849" height="219" rx="15.5" stroke="#30363d" stroke-width="1" />
+</svg>
