@@ -1,0 +1,153 @@
+<svg width="850" height="478" viewBox="0 0 850 478" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="478" rx="16" />
+    </clipPath>
+    <!-- 傾いた輪の「手前側」（回転座標系での下半分） -->
+    <clipPath id="front-a">
+      <rect x="0" y="196" width="850" height="300" />
+    </clipPath>
+    <path id="ring-a" d="M410,196 a210,44 0 1,0 420,0 a210,44 0 1,0 -420,0" />
+    <path id="ring-b" d="M440,196 a180,120 0 1,1 360,0 a180,120 0 1,1 -360,0" />
+  </defs>
+
+  <style>
+    .sans { font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", "Liberation Sans", sans-serif; }
+
+    .name { font-size: 112px; font-weight: 700; letter-spacing: -4px; fill: #111111; }
+    .msg { font-size: 17px; fill: #111111; }
+    .cap { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; fill: #111111; }
+    .cap-sub { font-weight: 400; fill: #8a8a8a; }
+    .cap-acc { fill: #c0562f; }
+    .hair { stroke: #111111; stroke-width: .7; }
+    .line { stroke: #111111; stroke-width: .8; }
+    .g { stroke: #111111; stroke-width: .5; opacity: .09; }
+
+    /* 登場 */
+    .f1, .f2, .f3, .f4, .f5 { opacity: 0; }
+    .f1 { animation: fade .9s ease-out .1s forwards; }
+    .f2 { transform: translateY(14px); animation: up 1.4s cubic-bezier(.16,1,.3,1) .6s forwards; }
+    .f3 { transform: translateY(8px); animation: up 1.2s cubic-bezier(.16,1,.3,1) 1.2s forwards; }
+    .f4 { animation: fade 1.6s ease-out 1.5s forwards; }
+    .f5 { animation: fade 1.6s ease-out 2.1s forwards; }
+    .sun-in { transform-box: fill-box; transform-origin: center; transform: scale(.6); opacity: 0;
+      animation: bloom 1.8s cubic-bezier(.16,1,.3,1) .3s forwards; }
+    .rule { transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+      animation: grow 1.2s cubic-bezier(.65,0,.35,1) .4s forwards; }
+    .gv { transform-box: fill-box; transform-origin: center top; transform: scaleY(0);
+      animation: growY 1s cubic-bezier(.65,0,.35,1) forwards; }
+
+    /* 常時ループ */
+    .breathe { transform-box: fill-box; transform-origin: center; animation: breathe 7s ease-in-out infinite; }
+    .orbit-a { transform-box: view-box; transform-origin: 620px 196px; animation: spin 48s linear infinite; }
+    .dial { transform-box: view-box; transform-origin: 620px 196px; animation: spin 120s linear infinite reverse; }
+    .still { display: none; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes up { to { opacity: 1; transform: translateY(0); } }
+    @keyframes bloom { to { opacity: 1; transform: scale(1); } }
+    @keyframes grow { to { transform: scaleX(1); } }
+    @keyframes growY { to { transform: scaleY(1); } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.92); } }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .f1, .f2, .f3, .f4, .f5, .sun-in { animation: none; opacity: 1; transform: none; }
+      .rule, .gv, .breathe, .orbit-a, .dial { animation: none; transform: none; }
+      .moving { display: none; }
+      .still { display: inline; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect width="850" height="478" fill="#ffffff" />
+
+    <!-- 薄い 6 カラムのグリッド -->
+    <g>
+      <line class="g gv" x1="48" y1="74" x2="48" y2="424" style="animation-delay:.2s" />
+      <line class="g gv" x1="173.7" y1="74" x2="173.7" y2="424" style="animation-delay:.26s" />
+      <line class="g gv" x1="299.3" y1="74" x2="299.3" y2="424" style="animation-delay:.32s" />
+      <line class="g gv" x1="425" y1="74" x2="425" y2="424" style="animation-delay:.38s" />
+      <line class="g gv" x1="550.7" y1="74" x2="550.7" y2="424" style="animation-delay:.44s" />
+      <line class="g gv" x1="676.3" y1="74" x2="676.3" y2="424" style="animation-delay:.5s" />
+      <line class="g gv" x1="802" y1="74" x2="802" y2="424" style="animation-delay:.56s" />
+    </g>
+    <line class="hair rule" x1="48" y1="74" x2="802" y2="74" />
+    <line class="hair rule" x1="48" y1="424" x2="802" y2="424" style="animation-delay:.6s" />
+
+    <!-- 上段 -->
+    <g class="f1">
+      <text class="sans cap" x="48" y="58">ISSUE 01 · <tspan class="cap-acc">STILL LIFE</tspan></text>
+      <text class="sans cap cap-sub" x="802" y="58" text-anchor="end">WINTER 2026</text>
+    </g>
+
+    <!-- 奥の層: 目盛りのダイヤル・点線の円・破線の斜めの軌道 -->
+    <g class="f4">
+      <g class="dial">
+        <circle cx="620" cy="196" r="136" stroke="#111111" stroke-width="5" stroke-opacity=".35" stroke-dasharray=".7 11.17" />
+      </g>
+      <circle class="line" cx="620" cy="196" r="152" stroke-dasharray="1 5" />
+      <g transform="rotate(35 620 196)">
+        <use href="#ring-b" class="line" stroke-dasharray="2 5" />
+        <g class="moving">
+          <circle r="4" fill="#ffffff" stroke="#111111" stroke-width="1">
+            <animateMotion dur="36s" repeatCount="indefinite"><mpath href="#ring-b" /></animateMotion>
+          </circle>
+        </g>
+        <circle class="still" cx="800" cy="196" r="4" fill="#ffffff" stroke="#111111" stroke-width="1" />
+      </g>
+    </g>
+
+    <!-- 土星の輪: 奥側（円に隠れる） -->
+    <g class="f5" transform="rotate(-14 620 196)">
+      <use href="#ring-a" class="line" />
+      <g class="moving">
+        <circle r="3.2" fill="#111111">
+          <animateMotion dur="24s" repeatCount="indefinite"><mpath href="#ring-a" /></animateMotion>
+        </circle>
+      </g>
+    </g>
+
+    <!-- 呼吸する差し色の円 -->
+    <g class="sun-in">
+      <circle class="breathe" cx="620" cy="196" r="118" fill="#c0562f" />
+    </g>
+
+    <!-- 土星の輪: 手前側（円の上を通る） -->
+    <g class="f5" transform="rotate(-14 620 196)">
+      <g clip-path="url(#front-a)">
+        <use href="#ring-a" class="line" />
+        <g class="moving">
+          <circle r="3.2" fill="#111111">
+            <animateMotion dur="24s" repeatCount="indefinite"><mpath href="#ring-a" /></animateMotion>
+          </circle>
+        </g>
+      </g>
+      <circle class="still" cx="545" cy="237.1" r="3.2" fill="#111111" />
+    </g>
+
+    <!-- 30 由来のゆっくり回る楕円 -->
+    <g class="f4">
+      <g class="orbit-a">
+        <ellipse class="line" cx="620" cy="196" rx="145" ry="50" />
+        <circle cx="765" cy="196" r="3" fill="#111111" />
+      </g>
+    </g>
+
+    <!-- 名前とメッセージ -->
+    <g class="f2">
+      <text class="sans name" x="44" y="360">Nagatani</text>
+    </g>
+    <g class="f3">
+      <text class="sans msg" x="48" y="402">IT Jack-of-all-trades, eager to take on lots of fun projects!</text>
+    </g>
+
+    <!-- 下段 -->
+    <g class="f1">
+      <text class="sans cap cap-sub" x="48" y="450">PROFILE · ENGINEERING</text>
+      <text class="sans cap" x="802" y="450" text-anchor="end">Nº 01</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="849" height="477" rx="15.5" stroke="#e2e2e2" stroke-width="1" />
+</svg>

@@ -1,0 +1,129 @@
+<svg width="850" height="142" viewBox="0 0 850 142" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="142" rx="16" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans { font-family: "Helvetica Neue", Helvetica, Arial, "Nimbus Sans", "Liberation Sans", sans-serif; }
+
+    .name { font-size: 50px; font-weight: 700; letter-spacing: -2px; fill: #111111; }
+    .msg { font-size: 14px; fill: #111111; }
+    .cap { font-size: 10px; letter-spacing: 1.2px; fill: #111111; }
+    .b { font-weight: 700; }
+    .cap-sub { fill: #8a8a8a; }
+    .cap-acc { fill: #c0562f; }
+    .line { stroke: #111111; stroke-width: .8; }
+
+    /* 薄いグリッド: 先に引かれ、揃った後はさらに薄く残る */
+    .g { stroke: #c0562f; stroke-width: .6; }
+    .gv { transform-box: fill-box; transform-origin: center top; transform: scaleY(0); animation: growY .7s cubic-bezier(.65,0,.35,1) forwards; }
+    .gh { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); animation: growX .9s cubic-bezier(.65,0,.35,1) forwards; }
+    .grid { opacity: .5; animation: dim 1.2s ease-in-out 2.6s forwards; }
+
+    /* 登場 */
+    .f1, .f2, .f3, .f4 { opacity: 0; }
+    .f1 { animation: fade .9s ease-out .2s forwards; }
+    .f2 { transform: translateY(8px); animation: up 1.3s cubic-bezier(.16,1,.3,1) .5s forwards; }
+    .f3 { transform: translateY(6px); animation: up 1.2s cubic-bezier(.16,1,.3,1) 1s forwards; }
+    .f4 { animation: fade 1.6s ease-out 1.4s forwards; }
+    .sun-in { transform-box: fill-box; transform-origin: center; transform: scale(.6); opacity: 0;
+      animation: bloom 1.8s cubic-bezier(.16,1,.3,1) .3s forwards; }
+
+    /* 常時ループ */
+    .breathe { transform-box: fill-box; transform-origin: center; animation: breathe 7s ease-in-out infinite; }
+    .orbit-b { transform-box: view-box; transform-origin: 705px 74px; animation: spin 72s linear infinite reverse; }
+    /* 傾いた楕円軌道を点が周回（X と Y の正弦運動を 1/4 周期ずらして合成） */
+    .ox { animation: ox 12s cubic-bezier(.37,0,.63,1) infinite alternate; }
+    .oy { animation: oy 12s cubic-bezier(.37,0,.63,1) -6s infinite alternate; }
+    /* 朱の正方形がグリッドの交点を巡る */
+    .sq { fill: #c0562f; opacity: 0; animation: fade .4s ease-out 2.4s forwards, hop 12s cubic-bezier(.65,0,.35,1) 3s infinite; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes up { to { opacity: 1; transform: translateY(0); } }
+    @keyframes bloom { to { opacity: 1; transform: scale(1); } }
+    @keyframes growX { to { transform: scaleX(1); } }
+    @keyframes growY { to { transform: scaleY(1); } }
+    @keyframes dim { to { opacity: .18; } }
+    @keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(.9); } }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes ox { from { transform: translateX(-78px); } to { transform: translateX(78px); } }
+    @keyframes oy { from { transform: translateY(-18px); } to { transform: translateY(18px); } }
+    @keyframes hop {
+      0%, 13.33% { transform: translate(0, 0); }
+      16.67%, 30% { transform: translate(240px, 0); }
+      33.33%, 46.67% { transform: translate(560px, 0); }
+      50%, 63.33% { transform: translate(560px, 60px); }
+      66.67%, 80% { transform: translate(240px, 60px); }
+      83.33%, 96.67% { transform: translate(0, 60px); }
+      100% { transform: translate(0, 0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gv, .gh { animation: none; transform: none; }
+      .grid { animation: none; opacity: .18; }
+      .f1, .f2, .f3, .f4, .sun-in { animation: none; opacity: 1; transform: none; }
+      .breathe, .orbit-b, .ox, .oy { animation: none; transform: none; }
+      .sq { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect width="850" height="142" fill="#ffffff" />
+
+    <!-- 帯を3つの区画に分けるグリッド -->
+    <g class="grid">
+      <line class="g gv" x1="40" y1="36" x2="40" y2="112" style="animation-delay:0s" />
+      <line class="g gv" x1="280" y1="36" x2="280" y2="112" style="animation-delay:.08s" />
+      <line class="g gv" x1="600" y1="36" x2="600" y2="112" style="animation-delay:.16s" />
+      <line class="g gv" x1="810" y1="36" x2="810" y2="112" style="animation-delay:.24s" />
+      <line class="g gh" x1="18" y1="44" x2="832" y2="44" style="animation-delay:.2s" />
+      <line class="g gh" x1="18" y1="104" x2="832" y2="104" style="animation-delay:.32s" />
+    </g>
+
+    <!-- 上段キャプション -->
+    <g class="f1">
+      <text class="sans cap b" x="40" y="29">ISSUE 01 · <tspan class="cap-acc">STILL LIFE</tspan></text>
+      <text class="sans cap cap-sub" x="810" y="29" text-anchor="end">WINTER 2026</text>
+    </g>
+
+    <!-- 区画1: 名前 -->
+    <g class="f2">
+      <text class="sans name" x="37" y="88">Nagatani</text>
+    </g>
+
+    <!-- 区画2: メッセージを2行で -->
+    <g class="f3">
+      <text class="sans msg" x="300" y="68">IT Jack-of-all-trades,</text>
+      <text class="sans msg" x="300" y="88">eager to take on lots of fun projects!</text>
+    </g>
+
+    <!-- 区画3: 呼吸する円 + 傾いた楕円軌道 -->
+    <g class="sun-in">
+      <circle class="breathe" cx="705" cy="74" r="26" fill="#c0562f" />
+    </g>
+    <g class="f4">
+      <circle class="line" cx="705" cy="74" r="36" stroke-dasharray="1 4" />
+      <g transform="rotate(-10 705 74)">
+        <ellipse class="line" cx="705" cy="74" rx="78" ry="18" />
+        <g class="ox"><g class="oy"><circle cx="705" cy="74" r="2.6" fill="#111111" /></g></g>
+      </g>
+      <g class="orbit-b">
+        <ellipse class="line" cx="705" cy="74" rx="15" ry="40" />
+        <circle cx="705" cy="34" r="1.8" fill="#111111" />
+      </g>
+    </g>
+
+    <!-- グリッド交点を巡る朱の正方形 -->
+    <rect class="sq" x="36.5" y="40.5" width="7" height="7" />
+
+    <!-- 下段キャプション -->
+    <g class="f1">
+      <text class="sans cap cap-sub" x="40" y="126">PROFILE · ENGINEERING</text>
+      <text class="sans cap b" x="810" y="126" text-anchor="end">Nº 01</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="849" height="141" rx="15.5" stroke="#e2e2e2" stroke-width="1" />
+</svg>
