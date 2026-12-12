@@ -1,0 +1,101 @@
+<svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="220" rx="16" />
+    </clipPath>
+    <clipPath id="msg-window">
+      <rect x="28" y="12" width="540" height="28" />
+    </clipPath>
+  </defs>
+
+  <style>
+    .paper { fill: #ffffff; }
+    .edge { stroke: #e2e2e2; }
+    .ink { fill: #111111; }
+    .acc { fill: #1d3fd6; }
+    .white { fill: #ffffff; }
+    .didone { font-family: Didot, "Bodoni 72", "Bodoni MT", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    .name { font-size: 196px; }
+    .name-rise { transform: translateY(190px); animation: rise 1.6s cubic-bezier(.16,1,.3,1) .3s forwards; }
+
+    .cap { font-size: 10.5px; letter-spacing: 2.4px; }
+    .msg { font-size: 16px; font-style: italic; }
+    .msg-rise { transform: translateY(28px); animation: rise 1s cubic-bezier(.16,1,.3,1) 1.4s forwards; }
+    .c1, .c2 { opacity: 0; }
+    .c1 { animation: fade .7s ease-out .1s forwards; }
+    .c2 { animation: fade .7s ease-out .3s forwards; }
+
+    /* テープ: 登場で横から滑り込み、その後はマーキーが流れ続ける */
+    .tape-a-in { transform: translateX(-1100px); animation: rise 1.3s cubic-bezier(.65,0,.35,1) 1.0s forwards; }
+    .tape-b-in { transform: translateX(1100px); animation: rise 1.3s cubic-bezier(.65,0,.35,1) 1.2s forwards; }
+    .tape-txt { font-size: 11px; letter-spacing: 2px; font-weight: 600; }
+    /* 1 区画 = A:480px / B:600px。同じ区画を 4 つ並べ、ちょうど 1 区画分だけ動かして継ぎ目なくループ */
+    .mq-a { animation: mq-a 18s linear infinite; }
+    .mq-b { animation: mq-b 26s linear infinite; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes rise { to { transform: translate(0, 0); } }
+    @keyframes mq-a { from { transform: translateX(-480px); } to { transform: translateX(0); } }
+    @keyframes mq-b { from { transform: translateX(0); } to { transform: translateX(-600px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .name-rise, .msg-rise, .tape-a-in, .tape-b-in, .mq-a, .mq-b { animation: none; transform: none; }
+      .c1, .c2 { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect class="paper" width="850" height="220" />
+
+    <!-- 上段: メッセージ（静止で読める） / 右上キャプション -->
+    <g clip-path="url(#msg-window)">
+      <g class="msg-rise">
+        <text class="serif msg ink" x="30" y="33">IT Jack-of-all-trades, eager to take on lots of fun projects!</text>
+      </g>
+    </g>
+    <g class="c2">
+      <text class="mono cap ink" x="820" y="31" text-anchor="end">POSTER Nº 31 · <tspan class="acc">2026</tspan></text>
+    </g>
+
+    <!-- 巨大な名前（下端クロップ） -->
+    <g class="name-rise">
+      <text class="didone name ink" x="20" y="206" textLength="808" lengthAdjust="spacing">Nagatani</text>
+    </g>
+
+    <!-- テープ B（墨）: 右下がり、左へ流れる。メッセージ -->
+    <g transform="translate(425 136) rotate(6)">
+      <g class="tape-b-in">
+        <rect class="ink" x="-620" y="-11" width="1240" height="22" />
+        <g class="mq-b">
+          <text class="mono tape-txt white" x="-620" y="4" textLength="586" lengthAdjust="spacing">IT JACK-OF-ALL-TRADES, EAGER TO TAKE ON LOTS OF FUN PROJECTS! —</text>
+          <text class="mono tape-txt white" x="-20" y="4" textLength="586" lengthAdjust="spacing">IT JACK-OF-ALL-TRADES, EAGER TO TAKE ON LOTS OF FUN PROJECTS! —</text>
+          <text class="mono tape-txt white" x="580" y="4" textLength="586" lengthAdjust="spacing">IT JACK-OF-ALL-TRADES, EAGER TO TAKE ON LOTS OF FUN PROJECTS! —</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- テープ A（クラインブルー）: 右上がり、右へ流れる。ALL-ROUNDER -->
+    <g transform="translate(425 122) rotate(-9)">
+      <g class="tape-a-in">
+        <rect class="acc" x="-620" y="-13" width="1240" height="26" />
+        <g class="mq-a">
+          <text class="mono tape-txt white" x="-620" y="4" textLength="468" lengthAdjust="spacing">ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER ×</text>
+          <text class="mono tape-txt white" x="-140" y="4" textLength="468" lengthAdjust="spacing">ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER ×</text>
+          <text class="mono tape-txt white" x="340" y="4" textLength="468" lengthAdjust="spacing">ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER ×</text>
+          <text class="mono tape-txt white" x="820" y="4" textLength="468" lengthAdjust="spacing">ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER × ALL-ROUNDER ×</text>
+        </g>
+      </g>
+    </g>
+
+    <!-- 左下キャプション（白地タグ） -->
+    <g class="c1">
+      <rect class="paper" x="24" y="196" width="168" height="18" stroke="#111111" stroke-width="1" />
+      <text class="mono cap ink" x="32" y="209" textLength="152" lengthAdjust="spacingAndGlyphs">EXPERIMENTAL TYPE</text>
+    </g>
+  </g>
+
+  <rect class="edge" x="0.5" y="0.5" width="849" height="219" rx="15.5" stroke-width="1" />
+</svg>

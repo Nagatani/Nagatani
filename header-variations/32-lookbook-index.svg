@@ -1,0 +1,150 @@
+<svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip"><rect width="850" height="220" rx="16" /></clipPath>
+    <clipPath id="list-window"><rect x="580" y="46" width="250" height="144" /></clipPath>
+    <clipPath id="focus-row"><rect x="580" y="103" width="250" height="30" /></clipPath>
+    <clipPath id="msg-window"><rect x="28" y="176" width="500" height="30" /></clipPath>
+    <linearGradient id="fade-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" /><stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="fade-bot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0" /><stop offset="1" stop-color="#ffffff" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .paper { fill: #ffffff; }
+    .edge { stroke: #e2e2e2; }
+    .ink { fill: #111111; }
+    .sub { fill: #8a8a8a; }
+    .acc { fill: #7b1e2c; }
+    .didone { font-family: Didot, "Bodoni 72", "Bodoni MT", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    .cap { font-size: 10px; letter-spacing: 2.4px; }
+    .name { font-size: 118px; }
+    .msg { font-size: 16px; font-style: italic; }
+    .num { font-size: 10px; letter-spacing: 1.5px; }
+    .word { font-size: 23px; letter-spacing: 3px; }
+    .gray { fill: #cfcfcf; }
+    .black { fill: #111111; }
+    .black .num { fill: #7b1e2c; }
+
+    .name-in { opacity: 0; transform: translateX(-24px); animation: slide 1.4s cubic-bezier(.16,1,.3,1) .3s forwards; }
+    .msg-rise { transform: translateY(30px); animation: slide 1s cubic-bezier(.16,1,.3,1) 1.3s forwards; }
+    .c1, .c2, .c3 { opacity: 0; }
+    .c1 { animation: fade .7s ease-out .1s forwards; }
+    .c2 { animation: fade .7s ease-out .5s forwards; }
+    .c3 { animation: fade .9s ease-out .9s forwards; }
+    .rule { stroke: #111111; stroke-width: 1; transform-box: fill-box; transform-origin: center top; transform: scaleY(0);
+      animation: grow 1s cubic-bezier(.65,0,.35,1) .4s forwards; }
+    .tick { stroke: #7b1e2c; stroke-width: 1.4; transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+      animation: growx .8s cubic-bezier(.65,0,.35,1) 1.2s forwards; }
+
+    /* INDEX: 1 行ずつ送って止まる縦スクロール。8 語 × 30px 動いて先頭と同じ並びに戻るので継ぎ目なし */
+    .scroll { animation: index 20s linear 1.6s infinite; }
+
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes slide { to { opacity: 1; transform: translate(0, 0); } }
+    @keyframes grow { to { transform: scaleY(1); } }
+    @keyframes growx { to { transform: scaleX(1); } }
+    @keyframes index {
+      0% { transform: translateY(0); }
+      9.750% { transform: translateY(0px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      12.500% { transform: translateY(-30px); }
+      22.250% { transform: translateY(-30px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      25.000% { transform: translateY(-60px); }
+      34.750% { transform: translateY(-60px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      37.500% { transform: translateY(-90px); }
+      47.250% { transform: translateY(-90px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      50.000% { transform: translateY(-120px); }
+      59.750% { transform: translateY(-120px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      62.500% { transform: translateY(-150px); }
+      72.250% { transform: translateY(-150px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      75.000% { transform: translateY(-180px); }
+      84.750% { transform: translateY(-180px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      87.500% { transform: translateY(-210px); }
+      97.250% { transform: translateY(-210px); animation-timing-function: cubic-bezier(.65,0,.35,1); }
+      100.000% { transform: translateY(-240px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .name-in, .msg-rise, .rule, .tick, .scroll { animation: none; transform: none; opacity: 1; }
+      .c1, .c2, .c3 { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect class="paper" width="850" height="220" />
+
+    <!-- 左: タイトルまわり -->
+    <g class="c1">
+      <text class="mono cap ink" x="30" y="34">LOOKBOOK <tspan class="acc">—</tspan> COLLECTION 2026</text>
+    </g>
+    <g class="name-in">
+      <text class="didone name ink" x="24" y="146" textLength="490" lengthAdjust="spacing">Nagatani</text>
+    </g>
+    <line class="tick" x1="30" y1="170" x2="60" y2="170" />
+    <g clip-path="url(#msg-window)">
+      <g class="msg-rise">
+        <text class="serif msg ink" x="30" y="196">IT Jack-of-all-trades, eager to take on lots of fun projects!</text>
+      </g>
+    </g>
+
+    <!-- 仕切り -->
+    <line class="rule" x1="560.5" y1="22" x2="560.5" y2="198" />
+
+    <!-- 右: INDEX -->
+    <g class="c2">
+      <text class="mono cap ink" x="600" y="34">INDEX</text>
+      <text class="mono cap sub" x="820" y="34" text-anchor="end">LOOKS 01–08</text>
+      <text class="mono cap sub" x="820" y="206" text-anchor="end">ALL-ROUNDER</text>
+    </g>
+    <g class="c3">
+      <g clip-path="url(#list-window)">
+        <g class="scroll gray">
+          <text x="600" y="32" class="mono num">06</text><text x="630" y="36" class="didone word">IDEAS</text>
+          <text x="600" y="62" class="mono num">07</text><text x="630" y="66" class="didone word">CLOUD</text>
+          <text x="600" y="92" class="mono num">08</text><text x="630" y="96" class="didone word">CRAFT</text>
+          <text x="600" y="122" class="mono num">01</text><text x="630" y="126" class="didone word">CODE</text>
+          <text x="600" y="152" class="mono num">02</text><text x="630" y="156" class="didone word">INFRA</text>
+          <text x="600" y="182" class="mono num">03</text><text x="630" y="186" class="didone word">DESIGN</text>
+          <text x="600" y="212" class="mono num">04</text><text x="630" y="216" class="didone word">DATA</text>
+          <text x="600" y="242" class="mono num">05</text><text x="630" y="246" class="didone word">TOOLS</text>
+          <text x="600" y="272" class="mono num">06</text><text x="630" y="276" class="didone word">IDEAS</text>
+          <text x="600" y="302" class="mono num">07</text><text x="630" y="306" class="didone word">CLOUD</text>
+          <text x="600" y="332" class="mono num">08</text><text x="630" y="336" class="didone word">CRAFT</text>
+          <text x="600" y="362" class="mono num">01</text><text x="630" y="366" class="didone word">CODE</text>
+          <text x="600" y="392" class="mono num">02</text><text x="630" y="396" class="didone word">INFRA</text>
+          <text x="600" y="422" class="mono num">03</text><text x="630" y="426" class="didone word">DESIGN</text>
+          <text x="600" y="452" class="mono num">04</text><text x="630" y="456" class="didone word">DATA</text>
+        </g>
+      </g>
+      <g clip-path="url(#focus-row)">
+        <g class="scroll black">
+          <text x="600" y="32" class="mono num">06</text><text x="630" y="36" class="didone word">IDEAS</text>
+          <text x="600" y="62" class="mono num">07</text><text x="630" y="66" class="didone word">CLOUD</text>
+          <text x="600" y="92" class="mono num">08</text><text x="630" y="96" class="didone word">CRAFT</text>
+          <text x="600" y="122" class="mono num">01</text><text x="630" y="126" class="didone word">CODE</text>
+          <text x="600" y="152" class="mono num">02</text><text x="630" y="156" class="didone word">INFRA</text>
+          <text x="600" y="182" class="mono num">03</text><text x="630" y="186" class="didone word">DESIGN</text>
+          <text x="600" y="212" class="mono num">04</text><text x="630" y="216" class="didone word">DATA</text>
+          <text x="600" y="242" class="mono num">05</text><text x="630" y="246" class="didone word">TOOLS</text>
+          <text x="600" y="272" class="mono num">06</text><text x="630" y="276" class="didone word">IDEAS</text>
+          <text x="600" y="302" class="mono num">07</text><text x="630" y="306" class="didone word">CLOUD</text>
+          <text x="600" y="332" class="mono num">08</text><text x="630" y="336" class="didone word">CRAFT</text>
+          <text x="600" y="362" class="mono num">01</text><text x="630" y="366" class="didone word">CODE</text>
+          <text x="600" y="392" class="mono num">02</text><text x="630" y="396" class="didone word">INFRA</text>
+          <text x="600" y="422" class="mono num">03</text><text x="630" y="426" class="didone word">DESIGN</text>
+          <text x="600" y="452" class="mono num">04</text><text x="630" y="456" class="didone word">DATA</text>
+        </g>
+      </g>
+      <rect x="580" y="46" width="250" height="34" fill="url(#fade-top)" />
+      <rect x="580" y="156" width="250" height="34" fill="url(#fade-bot)" />
+      <rect class="acc" x="582" y="117" width="8" height="2" />
+    </g>
+  </g>
+
+  <rect class="edge" x="0.5" y="0.5" width="849" height="219" rx="15.5" stroke-width="1" />
+</svg>

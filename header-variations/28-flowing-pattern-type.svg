@@ -1,0 +1,93 @@
+<svg width="850" height="220" viewBox="0 0 850 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="card-clip">
+      <rect width="850" height="220" rx="16" />
+    </clipPath>
+    <!-- 名前の字形そのものをクリップに -->
+    <clipPath id="name-clip">
+      <text class="didone name" x="425" y="150" text-anchor="middle" textLength="640" lengthAdjust="spacing">Nagatani</text>
+    </clipPath>
+    <!-- 墨 → クラインブルー → 墨 のグラデーション（850px 周期で繰り返し） -->
+    <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="850" y2="0" spreadMethod="repeat">
+      <stop offset="0" stop-color="#111111" />
+      <stop offset=".38" stop-color="#111111" />
+      <stop offset=".62" stop-color="#1c3fd6" />
+      <stop offset=".86" stop-color="#111111" />
+      <stop offset="1" stop-color="#111111" />
+    </linearGradient>
+    <!-- 細い斜めストライプ（8px 周期、タイル境界でつながる） -->
+    <pattern id="stripes" patternUnits="userSpaceOnUse" width="8" height="8">
+      <path d="M-2 2 L2 -2 M0 8 L8 0 M6 10 L10 6" stroke="#ffffff" stroke-width=".9" />
+    </pattern>
+  </defs>
+
+  <style>
+    .didone { font-family: Didot, "Bodoni 72", "Bodoni MT", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace; }
+
+    .name { font-size: 136px; }
+    .cap { font-size: 10px; letter-spacing: 2.4px; fill: #111111; }
+    .cap-sub { fill: #8a8a8a; }
+    .cap-acc { fill: #1c3fd6; }
+    .msg { font-size: 16px; font-style: italic; fill: #111111; }
+    .rule { stroke: #111111; stroke-width: .8; }
+    .acc-rule { stroke: #1c3fd6; stroke-width: 1.4; }
+
+    /* 登場: 名前は左から右へワイプで現れる */
+    .reveal { transform-box: view-box; transform-origin: 0 0; transform: scaleX(0); animation: wipe 1.6s cubic-bezier(.65,0,.35,1) .3s forwards; }
+    .f1, .f2, .f3 { opacity: 0; }
+    .f1 { animation: fade .8s ease-out .1s forwards; }
+    .f2 { animation: fade .8s ease-out 1.5s forwards; }
+    .f3 { animation: fade .8s ease-out 1.9s forwards; }
+
+    /* 常時ループ: グラデーションは 18s で 1 周期、ストライプは 4s で 1 タイル */
+    .sweep { animation: sweep 18s linear infinite; }
+    .stripes { animation: drift 4s linear infinite; }
+
+    @keyframes wipe { to { transform: scaleX(1); } }
+    @keyframes fade { to { opacity: 1; } }
+    @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(850px); } }
+    @keyframes drift { from { transform: translateX(0); } to { transform: translateX(8px); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .sweep, .stripes { animation: none; transform: none; }
+      .f1, .f2, .f3 { animation: none; opacity: 1; }
+    }
+  </style>
+
+  <g clip-path="url(#card-clip)">
+    <rect width="850" height="220" fill="#ffffff" />
+
+    <!-- 上段キャプション -->
+    <g class="f1">
+      <text class="mono cap" x="34" y="30">Nº 01 — <tspan class="cap-acc">TEXTURE</tspan></text>
+      <text class="mono cap cap-sub" x="425" y="30" text-anchor="middle">THE ALL-ROUNDER ISSUE</text>
+      <text class="mono cap" x="816" y="30" text-anchor="end">2026</text>
+      <line class="rule" x1="34" y1="40" x2="816" y2="40" />
+    </g>
+
+    <!-- 名前: 字形の内側だけにパターンが流れる -->
+    <g class="reveal">
+      <g clip-path="url(#name-clip)">
+        <g class="sweep">
+          <rect x="-850" y="40" width="2550" height="130" fill="url(#sweep)" />
+        </g>
+        <g class="stripes">
+          <rect x="-16" y="40" width="890" height="130" fill="url(#stripes)" />
+        </g>
+      </g>
+    </g>
+
+    <!-- 下段: メッセージと小さなキャプション -->
+    <g class="f2">
+      <line class="acc-rule" x1="34" y1="196" x2="58" y2="196" />
+      <text class="serif msg" x="68" y="201">IT Jack-of-all-trades, eager to take on lots of fun projects!</text>
+    </g>
+    <g class="f3">
+      <text class="mono cap cap-sub" x="816" y="200" text-anchor="end">PROFILE · ENGINEERING</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="849" height="219" rx="15.5" stroke="#e2e2e2" stroke-width="1" />
+</svg>
