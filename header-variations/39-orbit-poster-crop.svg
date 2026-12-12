@@ -62,7 +62,8 @@
     @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     @media (prefers-reduced-motion: reduce) {
-      .f1, .f2, .f3, .f4, .f5, .sun-in { animation: none; opacity: 1; transform: none; }
+      .f1, .f2, .f3, .f4, .f5, .sun-in { animation: none; opacity: 1; }
+      .f2, .f3, .sun-in { transform: none; }
       .rule, .gv, .ruler, .breathe, .orbit-a, .dial { animation: none; transform: none; }
       .moving { display: none; }
       .still { display: inline; }
